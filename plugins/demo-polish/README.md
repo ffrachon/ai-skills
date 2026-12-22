@@ -1,7 +1,9 @@
-# tap-circles - a Claude skill
+# demo-polish - a Claude skill
 
-Adds circles that show where the user taps or clicks in a screen recording. The recording
-doesn't need any touch data: Claude works the taps out from what the screen does (a button
+Turns a raw screen recording into a demo that is easy to follow. It shows where the user taps
+or clicks, speeds up slow parts, cuts repeats and brightens dim footage.
+
+The recording doesn't need any touch data: Claude works the taps out from what the screen does (a button
 changes color, a page starts loading), confirms each one by looking at the frames, then
 draws the circles.
 
@@ -18,9 +20,9 @@ It only makes the changes you select, and keeps the sound in sync with the edit.
 
 | You use | How |
 |---|---|
-| **Claude desktop app** | **Settings > Customize > Plugins > + Add** > add the marketplace `ffrachon/ai-skills`, then install **tap-circles** from the list |
-| **Claude Code in a terminal** | `/plugin marketplace add ffrachon/ai-skills`, then `/plugin install tap-circles@ai-skills` |
-| **claude.ai in a browser** | Download [`tap-circles.skill`](../../dist/tap-circles.skill) and upload it under **Settings > Customize > Skills** |
+| **Claude desktop app** | **Settings > Customize > Plugins > + Add** > add the marketplace `ffrachon/ai-skills`, then install **demo-polish** from the list |
+| **Claude Code in a terminal** | `/plugin marketplace add ffrachon/ai-skills`, then `/plugin install demo-polish@ai-skills` |
+| **claude.ai in a browser** | Download [`demo-polish.skill`](../../dist/demo-polish.skill) and upload it under **Settings > Customize > Skills** |
 
 More detail and fallbacks: the [dev-pc-tuning install notes](../dev-pc-tuning/README.md#install)
 apply here too, with the skill name changed.
@@ -46,11 +48,11 @@ Recent Homebrew and Debian/Ubuntu versions of Python refuse direct installs ("ex
 managed environment"), so use a virtual environment there:
 
 ```bash
-python3 -m venv ~/.venvs/tap-circles
-~/.venvs/tap-circles/bin/python -m pip install opencv-python-headless numpy
+python3 -m venv ~/.venvs/demo-polish
+~/.venvs/demo-polish/bin/python -m pip install opencv-python-headless numpy
 ```
 
-and tell Claude to run the scripts with `~/.venvs/tap-circles/bin/python`.
+and tell Claude to run the scripts with `~/.venvs/demo-polish/bin/python`.
 
 You don't have to do this in advance. The first time you use the skill, Claude runs
 `scripts/check.py`, which installs nothing. If something is missing, Claude shows you the
@@ -74,7 +76,7 @@ Attach a screen recording and ask, for example: *"Show where I'm tapping in this
 
 ```
 .claude-plugin/plugin.json      plugin manifest
-skills/tap-circles/             the skill
+skills/demo-polish/             the skill
   SKILL.md                      workflow and rules
   scripts/check.py              checks the requirements, installs nothing
   scripts/scan.py               lists moments that may be taps, makes contact sheets

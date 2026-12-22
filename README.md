@@ -5,7 +5,7 @@ Skills for Claude (Claude Code and the Claude apps).
 | Skill | What it does |
 |---|---|
 | [dev-pc-tuning](plugins/dev-pc-tuning/) | Audit and tune a Windows PC (and optionally a Mac) for heavy development work: large Rust / Flutter / Node builds, long test suites, local databases and containers, several AI coding sessions at once. Read-only audit, measure, then recommendations you apply yourself. |
-| [tap-circles](plugins/tap-circles/) | Show where the user taps in a screen recording. Works the taps out from what the screen does, draws circles, and can cut repeats, speed up slow parts and brighten the video. |
+| [demo-polish](plugins/demo-polish/) | Polish a screen recording into a clear demo. Shows where the user taps (worked out from what the screen does), speeds up slow parts, cuts repeats and brightens dim footage. You pick the changes on a card. |
 
 ## Install
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that everything tap-circles needs is installed. Installs nothing.
+"""Check that everything demo-polish needs is installed. Installs nothing.
 
 usage: check.py        prints "ready", or what is missing and the command to install it
 """
@@ -29,8 +29,8 @@ def problems():
         managed = sys.prefix == sys.base_prefix and os.path.exists(
             os.path.join(sysconfig.get_path("stdlib"), "EXTERNALLY-MANAGED"))
         if managed:       # this Python refuses pip installs, so use a virtual environment
-            how = (f"{py} -m venv ~/.venvs/tap-circles && ~/.venvs/tap-circles/bin/python -m pip install {' '.join(need)}"
-                   "\n      then run the scripts with ~/.venvs/tap-circles/bin/python"
+            how = (f"{py} -m venv ~/.venvs/demo-polish && ~/.venvs/demo-polish/bin/python -m pip install {' '.join(need)}"
+                   "\n      then run the scripts with ~/.venvs/demo-polish/bin/python"
                    "\n      (on Debian or Ubuntu, venv may first need: sudo apt install python3-venv)")
         else:
             how = f"{py} -m pip install {' '.join(need)}"
@@ -41,7 +41,7 @@ def require():
     """Stop with install instructions if something is missing."""
     p = problems()
     if p:
-        raise SystemExit("tap-circles can't run yet. Missing:\n" + "\n".join(f"  - {a}\n      {b}" for a, b in p))
+        raise SystemExit("demo-polish can't run yet. Missing:\n" + "\n".join(f"  - {a}\n      {b}" for a, b in p))
 
 if __name__ == "__main__":
     require(); print("ready")

@@ -1,0 +1,10 @@
+{
+  "name": "demo-polish",
+  "version": "1.2.0",
+  "description": "Polish a screen recording into a clear demo: circles show where the user taps, slow parts speed up, repeats are cut and dim footage is brightened. The user picks the changes on a card.",
+  "author": { "name": "ffrachon", "url": "https://github.com/ffrachon" },
+  "homepage": "https://github.com/ffrachon/ai-skills/tree/main/plugins/demo-polish",
+  "repository": "https://github.com/ffrachon/ai-skills",
+  "license": "MIT",
+  "keywords": ["screen-recording", "video", "demo", "taps", "clicks", "ffmpeg"]
+}
