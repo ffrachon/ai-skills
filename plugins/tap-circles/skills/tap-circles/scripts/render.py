@@ -18,6 +18,7 @@ EDIT.json (only work, output and taps are required):
 }
 """
 import argparse, bisect, json, os, subprocess, tempfile
+import check; check.require()
 import cv2, numpy as np
 
 ap = argparse.ArgumentParser(); ap.add_argument("edit"); ap.add_argument("--check")

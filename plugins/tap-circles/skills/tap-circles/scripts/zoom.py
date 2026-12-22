@@ -6,7 +6,9 @@ usage: zoom.py WORK.mp4 OUT.png T [T ...]
 One row per time: 0.3 s before, 0.07 s before, 0.1 s after, 0.6 s after.
 Grid labels are pixels of work.mp4, the units that edit.json uses.
 """
-import sys, cv2, numpy as np
+import sys
+import check; check.require()
+import cv2, numpy as np
 src, out, times = sys.argv[1], sys.argv[2], [float(t) for t in sys.argv[3:]]
 if not times: sys.exit(__doc__)
 c = cv2.VideoCapture(src); W, H, N = int(c.get(3)), int(c.get(4)), int(c.get(7))

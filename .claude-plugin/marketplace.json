@@ -24,7 +24,7 @@
       "name": "tap-circles",
       "source": "./plugins/tap-circles",
       "description": "Show where the user taps in a screen recording: finds taps from what the screen does, draws circles, and optionally cuts repeats, speeds up slow parts and brightens the video.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": { "name": "ffrachon" },
       "homepage": "https://github.com/ffrachon/ai-skills/tree/main/plugins/tap-circles",
       "license": "MIT",

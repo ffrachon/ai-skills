@@ -7,7 +7,21 @@ description: Add circles that show where the user taps or clicks in a screen rec
 
 A screen recording does not store touches, but most taps leave a trace: a button changes color, a link highlights, a page starts loading. Find those traces, confirm each one by eye, then draw a circle at that time and place.
 
-Needs `ffmpeg`, Python 3, `opencv-python-headless` and `numpy`. `SKILL_DIR` below is the folder that holds this file. Work on copies and never change the original recording.
+`SKILL_DIR` below is the folder that holds this file. Work on copies and never change the original recording.
+
+## Before the first scan: check the requirements
+
+```bash
+python3 SKILL_DIR/scripts/check.py
+```
+
+It needs `ffmpeg`, Python 3.8 or newer, `opencv-python-headless` and `numpy`. If it prints `ready`, go on without mentioning it. Otherwise it lists what is missing with the install command for that system.
+
+- **On the user's own computer:** tell them in plain words what is missing and what each part is for (`ffmpeg` reads and writes the video, the Python packages find the changes and draw the circles). Show the command and ask before running it, because it changes their machine. Commands that need `sudo` are theirs to run.
+- **In a temporary cloud workspace:** install the missing Python packages without asking. If pip refuses with "externally managed environment", `--break-system-packages` is fine there, but not on the user's computer.
+- **If Python itself is missing,** the check can't start. On Windows try `py` first, then suggest `winget install Python.Python.3.12`; on a Mac `brew install python`; on Debian or Ubuntu `sudo apt install python3 python3-pip`.
+
+Run the check again after installing. On Windows a new terminal is needed before `ffmpeg` is found.
 
 ## 1. Scan
 
