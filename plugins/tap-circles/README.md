@@ -25,7 +25,36 @@ It only makes the changes you select, and keeps the sound in sync with the edit.
 More detail and fallbacks: the [dev-pc-tuning install notes](../dev-pc-tuning/README.md#install)
 apply here too, with the skill name changed.
 
-The scripts need `ffmpeg`, Python 3, `opencv-python-headless` and `numpy`.
+## Requirements
+
+**Claude app or browser:** normally nothing to install. Claude runs the scripts in its own
+workspace and adds Python packages there if one is missing.
+
+**Claude Code on your computer:** the scripts run on your machine, so it needs:
+
+- **ffmpeg** with H.264 support, to read and write the video
+- **Python 3.8 or newer**
+- **OpenCV and NumPy** (Python packages), to find the taps and draw the circles
+
+| System | Install ffmpeg and Python | Then |
+|---|---|---|
+| Windows | `winget install Gyan.FFmpeg` and `winget install Python.Python.3.12`, then open a new terminal | `py -m pip install opencv-python-headless numpy` |
+| Mac | `brew install ffmpeg python` | see the virtual environment below |
+| Debian, Ubuntu | `sudo apt install ffmpeg python3 python3-venv` | see the virtual environment below |
+
+Recent Homebrew and Debian/Ubuntu versions of Python refuse direct installs ("externally
+managed environment"), so use a virtual environment there:
+
+```bash
+python3 -m venv ~/.venvs/tap-circles
+~/.venvs/tap-circles/bin/python -m pip install opencv-python-headless numpy
+```
+
+and tell Claude to run the scripts with `~/.venvs/tap-circles/bin/python`.
+
+You don't have to do this in advance. The first time you use the skill, Claude runs
+`scripts/check.py`, which installs nothing. If something is missing, Claude shows you the
+command for your system and asks before installing it.
 
 ## Use
 
@@ -47,6 +76,7 @@ Attach a screen recording and ask, for example: *"Show where I'm tapping in this
 .claude-plugin/plugin.json      plugin manifest
 skills/tap-circles/             the skill
   SKILL.md                      workflow and rules
+  scripts/check.py              checks the requirements, installs nothing
   scripts/scan.py               lists moments that may be taps, makes contact sheets
   scripts/zoom.py               shows frames around a moment with a coordinate grid
   scripts/render.py             draws the circles and applies cuts, speed and brightness

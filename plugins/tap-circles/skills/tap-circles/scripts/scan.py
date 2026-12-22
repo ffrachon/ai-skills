@@ -9,6 +9,7 @@ Writes to OUTDIR:
   events.json   every moment the screen starts changing after being still
 """
 import argparse, json, os, subprocess
+import check; check.require()
 import cv2, numpy as np
 
 ap = argparse.ArgumentParser()
