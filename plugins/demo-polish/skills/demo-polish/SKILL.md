@@ -1,11 +1,13 @@
 ---
-name: tap-circles
-description: Add circles that show where the user taps or clicks in a screen recording, working the taps out from the video itself, and optionally speed up slow parts, cut repeats and brighten it, after confirming the options on a card. Use whenever someone shares a phone or desktop screen recording, app demo or walkthrough and wants touches, taps or clicks shown, or wants the demo made shorter or easier to follow.
+name: demo-polish
+description: Polish a screen recording into a clear demo. Shows where the user taps or clicks with circles, working the taps out from the video itself, speeds up slow parts, cuts repeats and brightens dim footage, after confirming the options on a card. Use whenever someone shares a phone or desktop screen recording, app demo or walkthrough and wants touches, taps or clicks shown, or wants it shorter, faster or easier to follow.
 ---
 
-# Tap circles
+# Demo polish
 
-A screen recording does not store touches, but most taps leave a trace: a button changes color, a link highlights, a page starts loading. Find those traces, confirm each one by eye, then draw a circle at that time and place.
+Turn a raw screen recording into a demo that is easy to follow: circles on the taps, slow parts sped up, repeats cut, dim footage brightened. The user picks which.
+
+The taps are the hard part. A screen recording does not store touches, but most taps leave a trace: a button changes color, a link highlights, a page starts loading. Find those traces, confirm each one by eye, then draw a circle at that time and place.
 
 `SKILL_DIR` below is the folder that holds this file. Work on copies and never change the original recording.
 

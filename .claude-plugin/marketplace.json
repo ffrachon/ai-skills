@@ -21,12 +21,12 @@
       "category": "development"
     },
     {
-      "name": "tap-circles",
-      "source": "./plugins/tap-circles",
-      "description": "Show where the user taps in a screen recording: finds taps from what the screen does, draws circles, and optionally cuts repeats, speeds up slow parts and brightens the video.",
-      "version": "1.1.1",
+      "name": "demo-polish",
+      "source": "./plugins/demo-polish",
+      "description": "Polish a screen recording into a clear demo: circles show where the user taps, slow parts speed up, repeats are cut and dim footage is brightened. The user picks the changes on a card.",
+      "version": "1.2.0",
       "author": { "name": "ffrachon" },
-      "homepage": "https://github.com/ffrachon/ai-skills/tree/main/plugins/tap-circles",
+      "homepage": "https://github.com/ffrachon/ai-skills/tree/main/plugins/demo-polish",
       "license": "MIT",
       "keywords": ["screen-recording", "video", "demo", "taps", "clicks", "ffmpeg"],
       "category": "productivity"
