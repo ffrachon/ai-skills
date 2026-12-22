@@ -5,8 +5,14 @@ doesn't need any touch data: Claude works the taps out from what the screen does
 changes color, a page starts loading), confirms each one by looking at the frames, then
 draws the circles.
 
-It can also, if you ask: cut steps that repeat, speed up typing and waiting, brighten a dim
-recording, and keep the sound in sync with the edit.
+After a first look at the video, Claude shows a card where you select the changes you want:
+
+- **Show taps**
+- **Speed up slow parts** (typing, waiting, scrolling)
+- **Cut repeats**
+- **Brighten**, when the recording is dim
+
+It only makes the changes you select, and keeps the sound in sync with the edit.
 
 ## Install
 
