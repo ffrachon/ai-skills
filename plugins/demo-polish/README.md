@@ -1,7 +1,8 @@
 # demo-polish - a Claude skill
 
 Turns a raw screen recording into a demo that is easy to follow. It shows where the user taps
-or clicks, speeds up slow parts, cuts repeats and brightens dim footage.
+or clicks, speeds up slow parts, cuts repeats, brightens dim footage and
+compresses the file to the size you need.
 
 The recording doesn't need any touch data: Claude works the taps out from what the screen does (a button
 changes color, a page starts loading), confirms each one by looking at the frames, then
@@ -13,6 +14,8 @@ After a first look at the video, Claude shows a card where you select the change
 - **Speed up slow parts** (typing, waiting, scrolling)
 - **Cut repeats**
 - **Brighten**, when the recording is dim
+- **File size**: best quality, a smaller file, or a target such as under 18 MB for email. You
+  can type your own target
 
 It only makes the changes you select, and keeps the sound in sync with the edit.
 
@@ -68,6 +71,8 @@ Attach a screen recording and ask, for example: *"Show where I'm tapping in this
 - The circles are worked out, not recorded. The control is reliable; the exact finger
   position is an estimate.
 - A tap that changes nothing on screen can't be found.
+- A very small target for a long video makes text softer, or can be impossible. Claude tells
+  you if the target wasn't met.
 - Swipes and keyboard keys are not marked.
 - Recordings can show private things (notifications, names, keys). Claude is told to point
   them out, but watch the result yourself before you share it.
@@ -82,6 +87,7 @@ skills/demo-polish/             the skill
   scripts/scan.py               lists moments that may be taps, makes contact sheets
   scripts/zoom.py               shows frames around a moment with a coordinate grid
   scripts/render.py             draws the circles and applies cuts, speed and brightness
+  scripts/compress.py           makes the file smaller, optionally to a target size
 ```
 
 ## Licence
