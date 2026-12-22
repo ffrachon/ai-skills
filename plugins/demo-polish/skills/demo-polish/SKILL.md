@@ -1,11 +1,11 @@
 ---
 name: demo-polish
-description: Polish a screen recording into a clear demo. Shows where the user taps or clicks with circles, working the taps out from the video itself, speeds up slow parts, cuts repeats and brightens dim footage, after confirming the options on a card. Use whenever someone shares a phone or desktop screen recording, app demo or walkthrough and wants touches, taps or clicks shown, or wants it shorter, faster or easier to follow.
+description: Polish a screen recording into a clear demo. Shows where the user taps or clicks with circles, working the taps out from the video itself, speeds up slow parts, cuts repeats, brightens dim footage and compresses the file to a target size, after confirming the options on a card. Use whenever someone shares a phone or desktop screen recording, app demo or walkthrough and wants touches, taps or clicks shown, or wants it shorter, faster, easier to follow, or small enough to email or upload.
 ---
 
 # Demo polish
 
-Turn a raw screen recording into a demo that is easy to follow: circles on the taps, slow parts sped up, repeats cut, dim footage brightened. The user picks which.
+Turn a raw screen recording into a demo that is easy to follow: circles on the taps, slow parts sped up, repeats cut, dim footage brightened, file size reduced. The user picks which.
 
 The taps are the hard part. A screen recording does not store touches, but most taps leave a trace: a button changes color, a link highlights, a page starts loading. Find those traces, confirm each one by eye, then draw a circle at that time and place.
 
@@ -39,7 +39,7 @@ All times and coordinates from here on refer to `work.mp4`, not to the original.
 
 Before editing anything, ask the user which changes they want, with the question card (`AskUserQuestion`). Do this even when their message already names some: they see everything on offer in one place and can add or drop an option before the slow work starts. Ask after the scan, not before it, so that the card can say what is in this video.
 
-Ask one question with `multiSelect: true`, such as "Which changes should I make to this 2:24 recording?", header "Edits". Offer these options, in this order:
+The card has two questions. The first, with `multiSelect: true`, is about the edits, such as "Which changes should I make to this 2:24 recording?", header "Edits". Offer these options, in this order:
 
 | Label | Description to write | Offer it |
 |---|---|---|
@@ -48,10 +48,23 @@ Ask one question with `multiSelect: true`, such as "Which changes should I make 
 | Cut repeats | Which steps repeat, such as "the second approval, about 25 s". If nothing repeats, say "I found none so far" | always |
 | Brighten | "The recording is dim" | only if it is dim |
 
+The second question picks one file size (`multiSelect: false`), such as "How small should the finished file be?", header "File size":
+
+| Label | Description to write |
+|---|---|
+| Best quality | "No extra compression" |
+| Smaller file | "Same picture size, usually less than half the size" |
+| Under 18 MB | "Fits most email limits" |
+| Under 8 MB | "For strict upload limits; long videos may look softer" |
+
+They can type any other target, such as "5 MB", under "Other". If the recording is already far below 18 MB, replace the last two with lower targets that would make a difference, such as 5 MB and 2 MB. If their message named a size, put that size first and mark it "(you asked for this)".
+
 - Add "(you asked for this)" to the label of anything they already requested. The card can't tick options in advance, so this reminds them to select it again.
 - Estimate lengths from the still stretches and the sheets. Say "about", since the taps aren't confirmed yet.
-- If you saw something private (a message notification, a key, someone's details), add a second question to the same card, naming what and when: cut it, or keep it.
+- If you saw something private (a message notification, a key, someone's details), add a third question to the same card, naming what and when: cut it, or keep it.
 - The user may see only the card, so each question has to make sense without the rest of the chat.
+
+If they select only a file size and no edits, skip to step 6 and compress the original directly.
 
 Then do what they selected and nothing else. Their selection replaces the original request: if they asked for circles but left "Show taps" unselected, skip the circles. Text they type under "Other" counts too.
 
@@ -113,8 +126,21 @@ python3 SKILL_DIR/scripts/render.py work/edit.json --check work/check.png
 
 The check image shows one frame just before every tap. Look at each one: the circle should sit on the control that reacts next. Also look at frames around every cut. Fix `edit.json` and render again if anything is off. A circle never carries over a cut, so a tap placed right after one looks cropped.
 
-## 6. Deliver
+## 6. Compress to the chosen size
+
+Skip this for "Best quality". Otherwise compress the checked render, never a file that was already compressed once, because the losses add up:
+
+```bash
+python3 SKILL_DIR/scripts/compress.py rendered.mp4 final.mp4               # Smaller file
+python3 SKILL_DIR/scripts/compress.py rendered.mp4 final.mp4 --max-mb 18   # a target size
+```
+
+A target is a ceiling. If ordinary compression already fits, the script stops there; otherwise it aims just under the limit and reduces the picture only when text would smear. A target can take a few minutes for a long video. Email adds about a third to an attachment, so for a 25 MB mail limit use 18.
+
+Read the line it prints. Then look at a frame full of small text from the result: if it is hard to read, say so and suggest a larger target or a shorter video. If it reports STILL OVER, tell the user the limit was not met and give the size it reached.
+
+## 7. Deliver
 
 Watch for private things while reviewing: message notifications, names, email addresses, keys, account numbers. Tell the user what you saw and where. If it wasn't on the card, offer to cut it.
 
-Send the video with the old and new length, what was cut, and what changed speed. Say plainly that the circles are worked out from the screen's reactions: the control is reliable, the exact finger position is an estimate. Name any circle that is a guess. If parts are sped up, mention that response times will look faster than they are.
+Send the video with the old and new length, the file size, what was cut, and what changed speed. Say plainly that the circles are worked out from the screen's reactions: the control is reliable, the exact finger position is an estimate. Name any circle that is a guess. If parts are sped up, mention that response times will look faster than they are.
